@@ -1,0 +1,19 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Card from '../components/Card.astro';
+
+const title = '景点';
+const description = '三明市景点介绍';
+---
+
+<Layout title={title} description={description}>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <h1 class="text-4xl font-bold mb-8">三明市景点</h1>
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <Card title="泰宁大金湖" description="世界自然遗产，丹霞地貌奇观，水上丹霞。" cover="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800" link="#" source="Unsplash CC0" />
+      <Card title="将乐玉华洞" description="石灰岩溶洞，石笋石柱如画。" cover="https://images.unsplash.com/photo-1519681393784-d120267933ba?w=800" link="#" source="Unsplash CC0" />
+      <Card title="三明格氏栲自然保护区" description="珍稀植物格氏栲，生态旅游胜地。" cover="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=800" link="#" source="Unsplash CC0" />
+      <Card title="明溪紫云山" description="丹霞地貌，奇峰异石。" cover="https://images.unsplash.com/photo-1501854140801-50d0149892b0?w=800" link="#" source="Unsplash CC0" />
+    </div>
+  </div>
+</Layout>

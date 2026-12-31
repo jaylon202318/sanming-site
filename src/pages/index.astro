@@ -1,0 +1,43 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Card from '../components/Card.astro';
+
+const title = '首页';
+const description = '福建省三明市公众介绍网站 - 介绍三明市的风景、美食、文化与资讯';
+---
+
+<Layout title={title} description={description}>
+  <section class="relative bg-gradient-to-br from-green-700 to-emerald-600 text-white py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h1 class="text-5xl md:text-6xl font-extrabold tracking-tight mb-6">欢迎来到三明</h1>
+      <p class="text-xl md:text-2xl text-green-100 max-w-3xl mx-auto mb-8">
+        一座生态之城，一座文化之城，一座宜居之城。探索三明的山川、美食、民俗与资讯。
+      </p>
+      <div class="flex flex-wrap justify-center gap-4">
+        <a href="/attractions" class="px-6 py-3 bg-white text-green-700 font-bold rounded-lg hover:bg-green-50 transition">探索景点</a>
+        <a href="/food" class="px-6 py-3 border-2 border-white text-white font-bold rounded-lg hover:bg-white/10 transition">品味美食</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-3xl font-bold mb-8">精选内容</h2>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <Card title="泰宁大金湖" description="世界自然遗产，丹霞地貌奇观。" cover="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800" link="/attractions" source="Unsplash CC0" />
+        <Card title="将乐玉华洞" description="石灰岩溶洞，石笋石柱如画。" cover="https://images.unsplash.com/photo-1519681393784-d120267933ba?w=800" link="/attractions" source="Unsplash CC0" />
+        <Card title="沙县小吃" description="沙县小吃，中国名小吃。" cover="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=800" link="/food" source="Unsplash CC0" />
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h2 class="text-3xl font-bold mb-4">关于本站</h2>
+      <p class="text-gray-600 max-w-2xl mx-auto mb-6">
+        本站介绍福建省三明市的方方面面，内容基于可商用授权素材，所有引用均标注来源。本站亦作为开发者个人简历的能力展示项目。
+      </p>
+      <a href="/about" class="inline-block px-6 py-3 bg-green-700 text-white font-bold rounded-lg hover:bg-green-800 transition">了解更多</a>
+    </div>
+  </section>
+</Layout>

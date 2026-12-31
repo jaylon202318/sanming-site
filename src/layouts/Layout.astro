@@ -1,0 +1,53 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} | 三明市介绍</title>
+    <meta name="description" content={description} />
+  </head>
+  <body class="bg-gray-50 text-gray-900 font-sans antialiased">
+    <header class="fixed w-full top-0 z-50 bg-white/90 backdrop-blur border-b border-gray-100">
+      <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16">
+          <div class="flex items-center gap-2">
+            <span class="text-xl font-bold text-green-700">🐝</span>
+            <span class="text-xl font-bold tracking-tight">三明市</span>
+          </div>
+          <div class="hidden md:flex space-x-8">
+            <a href="/" class="text-gray-600 hover:text-green-700 transition font-medium">首页</a>
+            <a href="/city" class="text-gray-600 hover:text-green-700 transition font-medium">城市介绍</a>
+            <a href="/attractions" class="text-gray-600 hover:text-green-700 transition font-medium">景点</a>
+            <a href="/food" class="text-gray-600 hover:text-green-700 transition font-medium">美食</a>
+            <a href="/culture" class="text-gray-600 hover:text-green-700 transition font-medium">文化</a>
+            <a href="/news" class="text-gray-600 hover:text-green-700 transition font-medium">资讯</a>
+            <a href="/gallery" class="text-gray-600 hover:text-green-700 transition font-medium">图库</a>
+            <a href="/about" class="text-gray-600 hover:text-green-700 transition font-medium">关于</a>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="pt-20 min-h-screen">
+      <slot />
+    </main>
+
+    <footer class="border-t border-gray-200 bg-white mt-12 py-10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-gray-500">
+        <p>福建省三明市公众宣传站点 · 内容基于可商用授权素材，所有引用均标注来源。</p>
+        <p class="text-xs">© {new Date().getFullYear()} 小B | 基于 Astro + Cloudflare Pages 构建</p>
+      </div>
+    </footer>
+  </body>
+</html>

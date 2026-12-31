@@ -1,0 +1,30 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const title = '图库';
+const description = '三明市图库';
+---
+
+<Layout title={title} description={description}>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <h1 class="text-4xl font-bold mb-8">图库</h1>
+    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+      <div class="relative group">
+        <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600" alt="三明风景" class="w-full aspect-square object-cover rounded-lg" />
+        <div class="absolute bottom-0 left-0 right-0 p-2 bg-black/60 text-xs text-white text-right rounded-b-lg">来源：Unsplash CC0</div>
+      </div>
+      <div class="relative group">
+        <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?w=600" alt="溶洞" class="w-full aspect-square object-cover rounded-lg" />
+        <div class="absolute bottom-0 left-0 right-0 p-2 bg-black/60 text-xs text-white text-right rounded-b-lg">来源：Unsplash CC0</div>
+      </div>
+      <div class="relative group">
+        <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=600" alt="森林" class="w-full aspect-square object-cover rounded-lg" />
+        <div class="absolute bottom-0 left-0 right-0 p-2 bg-black/60 text-xs text-white text-right rounded-b-lg">来源：Unsplash CC0</div>
+      </div>
+      <div class="relative group">
+        <img src="https://images.unsplash.com/photo-1501854140801-50d0149892b0?w=600" alt="山峰" class="w-full aspect-square object-cover rounded-lg" />
+        <div class="absolute bottom-0 left-0 right-0 p-2 bg-black/60 text-xs text-white text-right rounded-b-lg">来源：Unsplash CC0</div>
+      </div>
+    </div>
+  </div>
+</Layout>

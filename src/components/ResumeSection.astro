@@ -1,0 +1,50 @@
+---
+interface Props {
+  name: string;
+  title: string;
+  skills: string[];
+  projects: Array<{ name: string; tech: string; desc: string }>;
+  contact: string;
+  github?: string;
+}
+
+const { name, title, skills, projects, contact, github } = Astro.props;
+---
+
+<section class="py-16 bg-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h2 class="text-3xl font-bold text-center mb-12">个人简历</h2>
+
+    <div class="grid md:grid-cols-3 gap-8">
+      <div class="md:col-span-1 bg-gray-50 rounded-xl p-6">
+        <div class="text-6xl text-center mb-4">💼</div>
+        <h3 class="text-xl font-bold text-center">{name}</h3>
+        <p class="text-center text-gray-600 mb-4">{title}</p>
+        <div class="text-sm text-gray-600">
+          <p class="mb-1">📧 {contact}</p>
+          {github && <p class="mb-1">🔗 {github}</p>}
+        </div>
+      </div>
+
+      <div class="md:col-span-2">
+        <h4 class="text-lg font-bold mb-4">技能栈</h4>
+        <div class="flex flex-wrap gap-2 mb-8">
+          {skills.map((skill) => (
+            <span class="px-3 py-1 bg-green-50 text-green-800 text-sm font-medium rounded-full">{skill}</span>
+          ))}
+        </div>
+
+        <h4 class="text-lg font-bold mb-4">项目经历</h4>
+        <div class="space-y-4">
+          {projects.map((project, i) => (
+            <div class="border-l-4 border-green-500 bg-gray-50 rounded-r-lg p-4">
+              <p class="font-bold">{i + 1}. {project.name}</p>
+              <p class="text-sm text-gray-600 mb-1">技术：{project.tech}</p>
+              <p class="text-sm text-gray-700">{project.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

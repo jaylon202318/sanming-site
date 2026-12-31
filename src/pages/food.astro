@@ -1,0 +1,18 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Card from '../components/Card.astro';
+
+const title = '美食';
+const description = '三明市美食介绍';
+---
+
+<Layout title={title} description={description}>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <h1 class="text-4xl font-bold mb-8">三明市美食</h1>
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <Card title="沙县小吃" description="沙县扁肉、拌面、蒸饺，全国闻名。" cover="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=800" link="#" source="Unsplash CC0" />
+      <Card title="三明治" description="地方特色小吃。" cover="https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=800" link="#" source="Unsplash CC0" />
+      <Card title="明溪肉脯干" description="三明特色肉脯干。" cover="https://images.unsplash.com/photo-1544025162-d76694265947?w=800" link="#" source="Unsplash CC0" />
+    </div>
+  </div>
+</Layout>

@@ -1,0 +1,41 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ResumeSection from '../components/ResumeSection.astro';
+
+const title = '关于';
+const description = '关于本站及开发者';
+---
+
+<Layout title={title} description={description}>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <h1 class="text-4xl font-bold mb-4">关于本站</h1>
+    <p class="text-gray-700 leading-relaxed mb-6">
+      本站介绍福建省三明市的方方面面，包括城市概览、景点、美食、文化、资讯与图库。内容基于 Unsplash/Pexels/Pixabay 等可商用授权图片，并在每处明确标注来源。本站亦作为开发者个人简历的能力展示项目。
+    </p>
+    <div class="bg-green-50 border-l-4 border-green-500 p-4 mb-8">
+      <p class="text-sm text-gray-700">
+        <strong>版权说明：</strong>所有图片与文字引用均遵循 CC0/CC BY 等可商用授权，来源已明确标注。如需使用，请保留来源说明。
+      </p>
+    </div>
+  </div>
+
+  <ResumeSection
+    name="小B"
+    title="前端/全栈工程师"
+    skills={['Astro', 'Tailwind CSS', 'TypeScript', 'Cloudflare Pages', 'Markdown/MDX', 'Git', '响应式设计']}
+    projects={[
+      {
+        name: '三明市公众介绍网站',
+        tech: 'Astro + Tailwind + MDX + Cloudflare Pages',
+        desc: '从零搭建城市介绍站点，覆盖首页、城市、景点、美食、文化、资讯、图库、关于/联系与简历展示。内容管理基于 Git + Markdown，部署于 Cloudflare Pages 免费子域名，所有素材合法可商用并标注来源。',
+      },
+      {
+        name: '个人简历网站',
+        tech: 'HTML + CSS + JavaScript',
+        desc: '极简风格简历站点，突出技能与项目经历。',
+      },
+    ]}
+    contact="your.email@example.com"
+    github="github.com/yourname"
+  />
+</Layout>

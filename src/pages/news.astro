@@ -1,0 +1,18 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Card from '../components/Card.astro';
+
+const title = '资讯';
+const description = '三明市新闻资讯';
+---
+
+<Layout title={title} description={description}>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <h1 class="text-4xl font-bold mb-8">最新资讯</h1>
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <Card title="三明生态旅游新动向" description="生态旅游持续升级，助力乡村振兴。" cover="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800" link="#" source="Unsplash CC0" />
+      <Card title="沙县小吃品牌升级" description="沙县小吃标准化，走出国门。" cover="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=800" link="#" source="Unsplash CC0" />
+      <Card title="泰宁大金湖游客增长" description="世界遗产地游客数量创新高。" cover="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=800" link="#" source="Unsplash CC0" />
+    </div>
+  </div>
+</Layout>
