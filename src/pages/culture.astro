@@ -1,18 +1,26 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Card from '../components/Card.astro';
+import { getCollection } from 'astro:content';
 
 const title = '文化';
 const description = '三明市文化介绍';
+const items = (await getCollection('culture')).sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99));
 ---
 
 <Layout title={title} description={description}>
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
     <h1 class="text-4xl font-bold mb-8">三明市文化</h1>
     <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-      <Card title="客家文化" description="客家民系，山歌、土楼、民俗。" cover="https://images.unsplash.com/photo-1542810634-71277d95dcbb?w=800" link="#" source="Unsplash CC0" />
-      <Card title="将乐客家民俗" description="客家婚俗、节庆、饮食。" cover="https://images.unsplash.com/photo-1519681393784-d120267933ba?w=800" link="#" source="Unsplash CC0" />
-      <Card title="泰宁丹霞文化" description="丹霞地貌与地方信仰。" cover="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800" link="#" source="Unsplash CC0" />
+      {items.map((item) => (
+        <Card
+          title={item.data.title}
+          description={item.data.description}
+          cover={item.data.cover}
+          link={`/culture/${item.id}`}
+          source={item.data.source}
+        />
+      ))}
     </div>
   </div>
 </Layout>

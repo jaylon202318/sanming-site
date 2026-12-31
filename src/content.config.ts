@@ -6,6 +6,7 @@ const base = {
   date: z.coerce.date(),
   cover: z.string(),
   source: z.string(),
+  order: z.number().optional(),
   tags: z.array(z.string()).optional(),
 };
 
