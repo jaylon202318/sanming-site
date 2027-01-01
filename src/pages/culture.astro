@@ -1,11 +1,14 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Card from '../components/Card.astro';
+import VideoSection from '../components/VideoSection.astro';
 import { getCollection } from 'astro:content';
+import { categoryVideos } from '../lib/videos';
 
 const title = '文化';
 const description = '三明市文化介绍';
 const items = (await getCollection('culture')).sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99));
+const video = categoryVideos.culture;
 ---
 
 <Layout title={title} description={description}>
@@ -22,5 +25,12 @@ const items = (await getCollection('culture')).sort((a, b) => (a.data.order ?? 9
         />
       ))}
     </div>
+    <VideoSection
+      heading={video.heading}
+      caption={video.caption}
+      src={video.src}
+      poster={video.poster}
+      source={video.source}
+    />
   </div>
 </Layout>

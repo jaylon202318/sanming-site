@@ -1,9 +1,12 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Card from '../components/Card.astro';
+import VideoSection from '../components/VideoSection.astro';
+import { homeVideo } from '../lib/videos';
 
 const title = '首页';
 const description = '福建省三明市公众介绍网站 - 介绍三明市的风景、美食、文化与资讯';
+const video = homeVideo;
 ---
 
 <Layout title={title} description={description}>
@@ -32,6 +35,18 @@ const description = '福建省三明市公众介绍网站 - 介绍三明市的�
   </section>
 
   <section class="py-16 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <VideoSection
+        heading={video.heading}
+        caption={video.caption}
+        src={video.src}
+        poster={video.poster}
+        source={video.source}
+      />
+    </div>
+  </section>
+
+  <section class="py-16 bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
       <h2 class="text-3xl font-bold mb-4">关于本站</h2>
       <p class="text-gray-600 max-w-2xl mx-auto mb-6">
